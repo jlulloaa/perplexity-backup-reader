@@ -1,0 +1,12 @@
+# OS
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+
+# Personal chat export data — do not commit
+sample.json
+
+# Node (in case tooling is added later)
+node_modules/

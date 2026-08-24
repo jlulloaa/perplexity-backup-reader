@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Chat Explorer (Markdown + Syntax)</title>
+
+  <!-- Markdown & Syntax Highlighting -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/github-dark.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/highlight.min.js"></script>
+
+  <link rel="stylesheet" href="../src/styles/App.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🔍 Local Chat Explorer</h1>
+      <p>Upload your JSON export to search across conversations & messages.</p>
+    </header>
+
+    <div class="controls">
+      <input type="file" id="fileInput" accept=".json" />
+      <input type="text" id="searchInput" placeholder="Search titles, queries, or answers..." disabled />
+    </div>
+    <div class="stats" id="stats"></div>
+
+    <div class="toolbar" id="toolbar" style="display:none;">
+      <div class="filters-left">
+        <div class="toggle-wrapper">
+          <label class="switch-label">
+            <input type="checkbox" id="toggleDateRange">
+            <span class="slider"></span>
+            Search by date range
+          </label>
+        </div>
+
+        <div class="filter-group" id="ymGroup">
+          <label>Year: <select id="filterYear"><option value="all">All</option></select></label>
+          <label>Month: <select id="filterMonth"><option value="all">All</option></select></label>
+        </div>
+
+        <div class="filter-range" id="dateGroup">
+          <input type="date" id="filterFrom" title="From date">
+          <span>to</span>
+          <input type="date" id="filterTo" title="To date">
+        </div>
+      </div>
+
+      <div class="sort-wrapper">
+        <label class="switch-label">
+          <input type="checkbox" id="toggleSortOrder" checked>
+          <span class="slider"></span>
+          <span id="sortLabel">Newest First</span>
+        </label>
+      </div>
+    </div>
+
+    <div id="results">
+      <div class="empty-state">Choose a `.json` file to begin.</div>
+    </div>
+  </div>
+
+  <!-- App modules, loaded in dependency order and attached to the shared PBR namespace -->
+  <script src="../src/utils/dom.js"></script>
+  <script src="../src/utils/normalizeData.js"></script>
+  <script src="../src/utils/renderContent.js"></script>
+  <script src="../src/filters/filterState.js"></script>
+  <script src="../src/components/ConversationCard.js"></script>
+  <script src="../src/index.js"></script>
+</body>
+</html>
